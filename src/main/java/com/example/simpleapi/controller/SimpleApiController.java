@@ -16,6 +16,7 @@ import com.example.simpleapi.model.Simple;
 
 import lombok.extern.slf4j.Slf4j;
 
+
 @RestController
 @RequestMapping("/api")
 @Slf4j
@@ -40,7 +41,7 @@ public class SimpleApiController {
 	@GetMapping("/testPara")
 	public String testPara(@RequestParam("desc") String desc) {
 		log.info("======desc: {}", desc);
-		
+
 		return desc;
 
 	}
@@ -56,22 +57,22 @@ public class SimpleApiController {
     public String logRequest(
             @RequestBody String requestBody,
             @RequestHeader HttpHeaders headers) {
-            
+
         // 1. Request Body 출력
         log.info("=======Request Body: {}", requestBody);
-        
+
         // 2. 모든 Header 값 출력
         headers.forEach((key, value) -> {
             log.info("=========Header '{}' = {}", key, value);
         });
-        
+
         // // 3. 특정 Header 값 가져오기 예시
         // String contentType = headers.getFirst(HttpHeaders.CONTENT_TYPE);
         // String authorization = headers.getFirst(HttpHeaders.AUTHORIZATION);
-        
+
         // log.info("Content-Type: {}", contentType);
         // log.info("Authorization: {}", authorization);
-        
+
         return "Request logged successfully";
     }
 
