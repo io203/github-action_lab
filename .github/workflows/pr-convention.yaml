@@ -60,6 +60,9 @@ jobs:
 
   # PR 에 포함된 각 커밋 메시지 검사 (merge / fixup! / squash! 커밋은 commitlint 가 자동 제외)
   commitlint:
+    ## 릴리스 PR(develop → main)은 건너뜀: develop 의 커밋은 feature PR 에서 이미 검사했고,
+    ## 규칙 도입 전 커밋처럼 이제 고칠 수 없는 커밋까지 다시 검사하게 되므로
+    if: github.head_ref != 'develop'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
