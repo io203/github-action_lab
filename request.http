@@ -1,13 +1,13 @@
 
-## 개발 (test-vm1)
-GET http://192.168.41.25:8080/api/version
-GET http://192.168.41.25:8080/api/hello
+## 개발 (github-vm-2)
+GET http://192.168.41.15:8080/api/version
+GET http://192.168.41.15:8080/api/hello
 ---
 
-## 운영 (test-vm2)
-GET http://192.168.41.26:8080/api/version
-GET http://192.168.41.26:8080/api/hello
+## 운영 (github-vm-3)
+GET http://192.168.41.16:8080/api/version
+GET http://192.168.41.16:8080/api/hello
 ---
 
 
-GET http://dev.192.168.41.26.sslip.io/
+GET http://dev.192.168.41.16.sslip.io/
